@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechHub Gadget Store</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #e3e6e6;
+        }
+
+        .top-nav {
+            background-color: #131921;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            padding: 8px 16px;
+            gap: 16px;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #00adb5, #00757b);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            font-weight: bold;
+            font-size: 18px;
+            box-shadow: 0 0 4px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Logo text next to icon */
+        .logo-text h1 {
+            font-size: 20px;
+            margin: 0;
+            line-height: 1.1;
+        }
+
+        .logo-text p {
+            margin: 0;
+            font-size: 11px;
+            color: #ddd;
+        }
+
+        .search-area {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        .search-box {
+            display: flex;
+            width: 100%;
+            max-width: 600px;
+            background-color: #fff;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .search-box select {
+            border: none;
+            padding: 8px;
+            background-color: #f3f3f3;
+            font-size: 14px;
+        }
+
+        .search-box input {
+            flex: 1;
+            border: none;
+            padding: 8px 10px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .search-box button {
+            border: none;
+            background-color: #febd69;
+            padding: 0 14px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .right-area {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            font-size: 13px;
+        }
+
+        .right-area div span {
+            display: block;
+            font-size: 11px;
+        }
+
+        .right-area div strong {
+            font-size: 13px;
+        }
+
+        .cart-icon {
+            font-weight: bold;
+        }
+
+        .menu-bar {
+            background-color: #232f3e;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 8px 16px;
+            font-size: 14px;
+            overflow-x: auto;
+        }
+
+        .menu-bar a {
+            color: #fff;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .menu-bar a:hover {
+            text-decoration: underline;
+        }
+
+        .banner {
+            background: linear-gradient(135deg, #0f172a, #111827);
+            height: 260px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 36px;
+            font-weight: bold;
+            text-align: center;
+            padding: 0 10px;
+        }
+
+        .container {
+            width: 90%;
+            margin: auto;
+            padding: 20px 0;
+        }
+
+        h2 {
+            color: #111827;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .product {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .product img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .product h3 {
+            margin: 10px 0 5px;
+        }
+
+        .product p {
+            margin: 5px 0;
+        }
+
+        .product small {
+            color: #555;
+        }
+
+        .product button {
+            background: #00adb5;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            margin-top: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .product button:hover {
+            background: #00757b;
+        }
+
+        .product {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .product {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            text-align: center;
+
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .product img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .product h3,
+        .product p,
+        .product small {
+            margin: 5px 0;
+        }
+
+        .product button {
+            background: #00adb5;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: auto;
+            /* pushes button to bottom */
+        }
+
+        .product button:hover {
+            background: #00757b;
+        }
+
+        footer {
+            background: #222831;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .top-nav {
+                flex-wrap: wrap;
+            }
+
+            .logo-area {
+                flex-basis: 100%;
+            }
+
+            .search-area {
+                flex-basis: 100%;
+                order: 3;
+                margin-top: 8px;
+            }
+
+            .right-area {
+                flex-basis: 100%;
+                justify-content: flex-end;
+                order: 2;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="top-nav">
+        <div class="logo-area">
+            <!-- TechHub logo: icon + text -->
+            <div class="logo-icon">TH</div>
+            <div class="logo-text">
+                <h1>TechHub</h1>
+                <p>Gadget Store</p>
+            </div>
+        </div>
+
+        <div class="search-area">
+            <form class="search-box" action="#" method="get">
+                <select name="category">
+                    <option>All</option>
+                    <option>Mobiles</option>
+                    <option>Laptops</option>
+                    <option>Accessories</option>
+                    <option>Wearables</option>
+                </select>
+                <input type="text" name="q" placeholder="Search TechHub for gadgets">
+                <button type="submit">🔍</button>
+            </form>
+        </div>
+
+        <div class="right-area">
+            <div>
+                <span>Hello, Sign in</span>
+                <strong>Account & Lists</strong>
+            </div>
+            <div>
+                <span>Returns</span>
+                <strong>& Orders</strong>
+            </div>
+            <div class="cart-icon">
+                🛒 Cart
+            </div>
+        </div>
+    </div>
+
+    <div class="menu-bar">
+        <a href="#">All</a>
+        <a href="#products">Best Sellers</a>
+        <a href="#mobiles">Mobiles</a>
+        <a href="#laptops">Laptops</a>
+        <a href="#accessories">Headphones</a>
+        <a href="#wearables">Wearables</a>
+        <a href="#offers">Today's Deals</a>
+        <a href="#contact">Customer Service</a>
+    </div>
+
+    <div class="banner">
+        Latest Gadgets Everyday
+    </div>
+
+    <div class="container" id="products">
+        <h2>Featured Gadgets</h2>
+        <div class="product-grid">
+
+            <!-- Original 4 -->
+            <div class="product" id="mobiles">
+                <img src="https://images.pexels.com/photos/404280/pexels-photo-404280.jpeg" alt="Smartphone">
+                <h3>Smartphone Pro</h3>
+                <p>Starting at ₹24,999</p>
+                <small>128GB • 5G • 50MP Camera</small>
+                <button>Add to Cart</button>
+            </div>
+
+            <div class="product" id="laptops">
+                <img src="https://images.pexels.com/photos/18105/pexels-photo.jpg" alt="Laptop">
+                <h3>Gaming Laptop</h3>
+                <p>Starting at ₹59,999</p>
+                <small>RTX Graphics • 16GB RAM</small>
+                <button>Add to Cart</button>
+            </div>
+
+            <div class="product" id="accessories">
+                <img src="earbuds.jpeg" alt="Earbuds">
+                <h3>Wireless Earbuds</h3>
+                <p>Starting at ₹1,499</p>
+                <small>Bluetooth 5.3 • 24hr Battery</small>
+                <button>Add to Cart</button>
+            </div>
+
+            <div class="product" id="wearables">
+                <img src="smart watch.jpeg" alt="Smartwatch">
+                <h3>Smart Watch</h3>
+                <p>Starting at ₹2,999</p>
+                <small>AMOLED • SpO₂ • GPS</small>
+                <button>Add to Cart</button>
+            </div>
+
+            <div class="product">
+                <img src="tab.jpeg" alt="Tablet">
+                <h3>Ultra Tab 10</h3>
+                <p>Starting at ₹19,499</p>
+                <small>10.5&quot; Display • 8GB RAM</small>
+                <button>Add to Cart</button>
+            </div>
+
+            <div class="product">
+                <img src="wfh.jpeg" alt="Desk Combo">
+                <h3>WFH Essentials Pack</h3>
+                <p>Starting at ₹7,999</p>
+                <small>Keyboard • Mouse • Pad</small>
+                <button>Add to Cart</button>
+            </div>
+
+            <div class="product">
+                <img src="boom.jpeg" alt="Bluetooth Speaker">
+                <h3>BoomBox Speaker</h3>
+                <p>Starting at ₹1,999</p>
+                <small>Waterproof • Deep Bass</small>
+                <button>Add to Cart</button>
+            </div>
+
+            <div class="product">
+                <img src="game.jpeg" alt="Gaming Controller">
+                <h3>GameStation Controller</h3>
+                <p>Starting at ₹2,499</p>
+                <small>Wireless • RGB Lights</small>
+                <button>Add to Cart</button>
+            </div>
+
+            <div class="product">
+                <img src="camera.jpeg" alt="Camera">
+                <h3>Action Camera 4K</h3>
+                <p>Starting at ₹4,999</p>
+                <small>4K • 60fps • Waterproof</small>
+                <button>Add to Cart</button>
+            </div>
+
+            <div class="product">
+                <img src="headset.jpeg" alt="VR Headset">
+                <h3>VR Immersion Headset</h3>
+                <p>Starting at ₹9,499</p>
+                <small>Motion Tracking • 3D Audio</small>
+                <button>Add to Cart</button>
+            </div>
+
+            <div class="product">
+                <img src="keyboard.jpeg" alt="Wireless Keyboard">
+                <h3>Slim Wireless Keyboard</h3>
+                <p>Starting at ₹1,899</p>
+                <small>Low Profile • Silent Keys</small>
+                <button>Add to Cart</button>
+            </div>
+
+            <div class="product">
+                <img src="desk.jpeg" alt="Desk Setup">
+                <h3>Creator Desk Setup</h3>
+                <p>Starting at ₹14,999</p>
+                <small>Monitor • Stand • Lamp</small>
+                <button>Add to Cart</button>
+            </div>
+
+            <div class="product">
+                <img src="speaker.jpeg" alt="Smart Home Speaker">
+                <h3>Smart Home Speaker</h3>
+                <p>Starting at ₹3,499</p>
+                <small>Voice Assistant • Wi‑Fi</small>
+                <button>Add to Cart</button>
+            </div>
+
+            <div class="product">
+                <img src="power.jpeg" alt="Power Bank">
+                <h3>PowerMax Power Bank</h3>
+                <p>Starting at ₹1,299</p>
+                <small>20,000 mAh • Fast Charge</small>
+                <button>Add to Cart</button>
+            </div>
+
+            <div class="product">
+                <img src="usb.jpeg" alt="USB Hub">
+                <h3>Multi-Port USB Hub</h3>
+                <p>Starting at ₹899</p>
+                <small>7-in-1 • Type‑C</small>
+                <button>Add to Cart</button>
+            </div>
+
+            <div class="product">
+                <img src="monitor.jpeg" alt="LED Monitor">
+                <h3>UltraWide LED Monitor</h3>
+                <p>Starting at ₹12,999</p>
+                <small>27&quot; • 144Hz • IPS Panel</small>
+                <button>Add to Cart</button>
+            </div>
+        </div>
+    </div>
+
+    <footer id="contact">
+        <p>Contact us: techhubstore@gmail.com</p>
+        <p>&copy; 2025 TechHub Gadget Store</p>
+    </footer>
+
+</body>
+
+</html>
